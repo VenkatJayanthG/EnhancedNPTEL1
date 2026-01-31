@@ -82,6 +82,7 @@ export function LearnerCourse() {
             <TabsContent value="video" className="mt-4 space-y-4">
               <VideoPlayer
                 title="JavaScript Fundamentals - Lesson 1"
+                videoUrl="/videoplayback.mp4"
                 onWatchProgress={setVideoProgress}
               />
               

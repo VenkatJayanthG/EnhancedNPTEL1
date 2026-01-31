@@ -54,7 +54,7 @@ export default function AdaptiveLearningPage() {
                 <GraduationCap className="w-6 h-6 text-primary-foreground" />
               </div>
               <div>
-                <h1 className="font-bold text-lg">Adaptive Learning System</h1>
+                <h1 className="font-bold text-lg">Cademy</h1>
                 <p className="text-xs text-muted-foreground">NPTEL-Inspired Prototype</p>
               </div>
             </div>
