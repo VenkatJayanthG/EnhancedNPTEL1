@@ -9,6 +9,7 @@ This prototype implements a complete adaptive learning system that goes beyond s
 ### Key Innovation: Behavioral Pattern Detection
 
 Unlike traditional learning platforms that only track correctness, this system identifies **micro-patterns** in learner behavior:
+
 - **Hesitation**: Slow response times, multiple pauses, high retry counts
 - **Guessing**: Quick responses followed by errors, inconsistent performance
 - **Fluency**: Consistent, quick correct responses
@@ -70,6 +71,7 @@ The system tracks response times across all quiz attempts and classifies learner
 ### 2. Behavior Pattern Detection
 
 Three-factor analysis combining:
+
 - **Response Time**: Compared against individual learner baseline
 - **Retry Count**: Number of attempts before correct answer
 - **Consistency**: Variance in response accuracy across similar concepts
@@ -89,6 +91,7 @@ Maintains mastery scores (0-1) with exponential decay:
 $$M_{t} = M_{t-1} \cdot (1 - \text{decayRate}) + \text{newEvidence}$$
 
 **Key Features:**
+
 - Initial score from quiz performance
 - Decays over time (learners forget without review)
 - Updated immediately on new attempts
@@ -98,24 +101,26 @@ $$M_{t} = M_{t-1} \cdot (1 - \text{decayRate}) + \text{newEvidence}$$
 
 Automatic intervention triggers based on:
 
-| Pattern | Condition | Intervention | Content |
-|---------|-----------|--------------|---------|
-| Hesitant | Response > 90th percentile | Hint | Targeted guidance |
-| Hesitant | Multiple retries | Simpler Example | Concrete illustration |
-| Guessing | Low accuracy + fast response | Diagnostic | Conceptual gap identification |
-| Any | Mastery < 0.3 | All three | Intensive support |
+| Pattern  | Condition                    | Intervention    | Content                       |
+| -------- | ---------------------------- | --------------- | ----------------------------- |
+| Hesitant | Response > 90th percentile   | Hint            | Targeted guidance             |
+| Hesitant | Multiple retries             | Simpler Example | Concrete illustration         |
+| Guessing | Low accuracy + fast response | Diagnostic      | Conceptual gap identification |
+| Any      | Mastery < 0.3                | All three       | Intensive support             |
 
 ## 📊 Features
 
 ### For Learners
 
 **Interactive Learning Interface**
+
 - Video player with granular event tracking (play, pause, seek)
 - Adaptive quiz with real-time feedback
 - Visual mastery tracker showing concept progression
 - Real-time adaptation indicator showing system interventions
 
 **Intelligent Content Adaptation**
+
 - Brief vs. detailed explanations based on response speed
 - Progressive difficulty scaling
 - Contextual hints triggered automatically
@@ -124,6 +129,7 @@ Automatic intervention triggers based on:
 ### For Instructors
 
 **Real-Time Analytics Dashboard**
+
 - Learner activity stream (all events timestamped)
 - Speed profile distribution
 - Behavior pattern breakdown
@@ -132,6 +138,7 @@ Automatic intervention triggers based on:
 - Peak performance indicators
 
 **Data Export & Insights**
+
 - Event-based analytics
 - Cohort-level pattern identification
 - Concept difficulty assessment
@@ -141,55 +148,187 @@ Automatic intervention triggers based on:
 
 ### Prerequisites
 
-- Node.js 18+ 
-- pnpm (or npm/yarn)
+- **Node.js 18+** - [Download from nodejs.org](https://nodejs.org/)
+- **pnpm** - Fast, disk space efficient package manager (see installation below)
 
-### Installation
+### What is pnpm?
+
+**pnpm** (performant npm) is a fast, space-efficient package manager that improves upon npm and yarn:
+
+- **Faster**: Parallel installation and cached dependencies
+- **Space-Efficient**: Uses a content-addressable file system instead of duplicating packages
+- **Strict**: Enforces module boundaries, reducing hidden dependencies
+- **Monorepo Support**: Built-in workspaces support for complex projects
+
+Think of it as a smarter version of npm that saves disk space and installation time.
+
+### Installing pnpm
+
+#### Option 1: Using npm (Recommended - after installing Node.js)
+
+Open your terminal/command prompt and run:
 
 ```bash
-# Clone the repository
+npm install -g pnpm
+```
+
+#### Option 2: Using Homebrew (macOS/Linux only)
+
+```bash
+brew install pnpm
+```
+
+#### Option 3: Using Standalone Script
+
+```bash
+# macOS/Linux
+curl -fsSL https://get.pnpm.io/install.sh | sh -
+
+# Windows (PowerShell)
+iwr https://get.pnpm.io/install.ps1 -useb | iex
+```
+
+**Verify Installation:**
+
+Open a new terminal/command prompt and run:
+
+```bash
+pnpm --version
+```
+
+You should see a version number (e.g., `v8.10.0`). If not, restart your terminal or system.
+
+### Installation & Setup
+
+#### Step 1: Clone the Repository
+
+**On macOS/Linux:**
+```bash
 git clone https://github.com/your-username/adaptive-learning-prototype.git
 cd adaptive-learning-prototype
+```
 
-# Install dependencies
+**On Windows (Command Prompt):**
+```cmd
+git clone https://github.com/your-username/adaptive-learning-prototype.git
+cd adaptive-learning-prototype
+```
+
+**On Windows (PowerShell):**
+```powershell
+git clone https://github.com/your-username/adaptive-learning-prototype.git
+cd adaptive-learning-prototype
+```
+
+#### Step 2: Install Dependencies
+
+**Using pnpm (Recommended):**
+```bash
 pnpm install
+```
 
-# Run development server
+**Alternative - Using npm:**
+```bash
+npm install
+```
+
+**Alternative - Using yarn:**
+```bash
+yarn install
+```
+
+#### Step 3: Run Development Server
+
+**Using pnpm:**
+```bash
 pnpm dev
 ```
 
-Navigate to `http://localhost:3000` to see the prototype in action.
-
-### Development
-
+**Using npm:**
 ```bash
-# Build for production
+npm run dev
+```
+
+**Using yarn:**
+```bash
+yarn dev
+```
+
+Expected output:
+```
+> adaptive-learning-prototype@0.1.0 dev
+> next dev
+
+  ▲ Next.js 16.0.10
+  - Local:        http://localhost:3000
+  - Environments: .env.local
+
+✓ Ready in 2.1s
+```
+
+**Open in Browser:** Navigate to `http://localhost:3000` to see the prototype running.
+
+### Development Commands
+
+#### Build for Production
+
+**Using pnpm:**
+```bash
 pnpm build
+```
 
-# Start production server
+**Using npm:**
+```bash
+npm run build
+```
+
+#### Start Production Server
+
+**Using pnpm:**
+```bash
 pnpm start
+```
 
-# Run linter
+**Using npm:**
+```bash
+npm start
+```
+
+#### Run Linter
+
+**Using pnpm:**
+```bash
 pnpm lint
 ```
 
-## 🎮 Demo Flow
+**Using npm:**
+```bash
+npm run lint
+```
+
+### Quick Terminal Cheat Sheet
+
+| Task | pnpm | npm | yarn |
+|------|------|-----|------|
+| Install dependencies | `pnpm install` | `npm install` | `yarn install` |
+| Run dev server | `pnpm dev` | `npm run dev` | `yarn dev` |
+| Build | `pnpm build` | `npm run build` | `yarn build` |
+| Start production | `pnpm start` | `npm start` | `yarn start` |
+| Add package | `pnpm add <pkg>` | `npm install <pkg>` | `yarn add <pkg>` |
+| Remove package | `pnpm remove <pkg>` | `npm uninstall <pkg>` | `yarn remove <pkg>` |
 
 ### Learner Experience (Prototype Demo)
 
 1. **Watch Video Phase**
    - Video player tracks: play events, pause events, seek behavior
    - System records video watch time and pause frequency
-   
 2. **Take Quiz**
    - Answer questions; system tracks response time and retry count
    - Immediate feedback with adaptive content (hint/example)
-   
 3. **Trigger Adaptation**
    - System detects hesitation pattern (slow + retries)
    - Automatically provides simpler example
    - Updates mastery score
-   
 4. **View Analytics**
    - Switch to instructor view
    - Real-time dashboard shows all events and pattern analysis
@@ -208,21 +347,22 @@ pnpm lint
 
 ```typescript
 interface LearnerState {
-  events: LearnerEvent[]                    // All user actions
-  quizResponses: QuizResponse[]             // Quiz attempt data
-  masteryRecords: Map<string, MasteryRecord> // Mastery per concept
-  speedProfile: SpeedProfile                // Learner classification
-  interventions: Intervention[]             // All interventions applied
-  currentPattern: BehaviorPattern           // Current behavioral state
-  videoWatchTime: number                    // Total video watch time
-  videoPauseCount: number                   // Pause frequency
-  videoSeekCount: number                    // Seek frequency
+  events: LearnerEvent[]; // All user actions
+  quizResponses: QuizResponse[]; // Quiz attempt data
+  masteryRecords: Map<string, MasteryRecord>; // Mastery per concept
+  speedProfile: SpeedProfile; // Learner classification
+  interventions: Intervention[]; // All interventions applied
+  currentPattern: BehaviorPattern; // Current behavioral state
+  videoWatchTime: number; // Total video watch time
+  videoPauseCount: number; // Pause frequency
+  videoSeekCount: number; // Seek frequency
 }
 ```
 
 ### Quiz Response Anatomy
 
 Each quiz response captures:
+
 - **Temporal Data**: Exact timestamp, response time in milliseconds
 - **Content Data**: Question ID, selected answer, correctness
 - **Behavioral Data**: Retry count, concept being tested
@@ -239,12 +379,12 @@ Edit [lib/store.ts](lib/store.ts#L72):
 ```typescript
 export const CONCEPTS: Concept[] = [
   // ... existing concepts
-  { 
-    id: 'c5', 
-    name: 'Your Concept', 
-    description: 'Description here' 
+  {
+    id: "c5",
+    name: "Your Concept",
+    description: "Description here",
   },
-]
+];
 ```
 
 ### Creating Quiz Questions
@@ -271,32 +411,36 @@ Edit [lib/store.ts](lib/store.ts#L200):
 
 ```typescript
 const THRESHOLDS = {
-  fast: 3000,           // Response < 3s = fast
-  normal: 8000,         // Response < 8s = normal
-  masteryHigh: 0.7,     // Score > 0.7 = high mastery
-  masteryLow: 0.3,      // Score < 0.3 = intervention needed
+  fast: 3000, // Response < 3s = fast
+  normal: 8000, // Response < 8s = normal
+  masteryHigh: 0.7, // Score > 0.7 = high mastery
+  masteryLow: 0.3, // Score < 0.3 = intervention needed
   // ... more thresholds
-}
+};
 ```
 
 ## 🧪 Testing Scenarios
 
 ### Test Scenario 1: Hesitation Detection
+
 1. Take quiz
 2. Answer each question slowly (5+ seconds)
 3. Make some mistakes and retry
 4. **Expected**: System shows "Hesitant" pattern, offers simpler examples
 
 ### Test Scenario 2: Speed Profile Recognition
+
 1. Answer first 3 questions very quickly (< 2 seconds) and correctly
 2. **Expected**: Speed profile changes to 'fast', explanations become briefer
 
 ### Test Scenario 3: Mastery Decay
+
 1. Complete quiz and achieve high mastery
 2. Return to course after 10+ minutes
 3. **Expected**: Mastery scores decay slightly over time (visible in mastery tracker)
 
 ### Test Scenario 4: Intervention Tracking
+
 1. Trigger multiple interventions across different questions
 2. Switch to instructor view
 3. **Expected**: All interventions logged with timestamps and effectiveness
@@ -306,6 +450,7 @@ const THRESHOLDS = {
 ### Scalability
 
 Current implementation uses in-memory state. For production:
+
 - **Persistence**: Integrate with PostgreSQL/MongoDB for event storage
 - **Real-time Sync**: Add WebSocket support for multi-device sync
 - **Caching**: Implement Redis for mastery calculations
