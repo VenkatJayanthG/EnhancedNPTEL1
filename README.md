@@ -203,18 +203,21 @@ You should see a version number (e.g., `v8.10.0`). If not, restart your terminal
 #### Step 1: Clone the Repository
 
 **On macOS/Linux:**
+
 ```bash
 git clone https://github.com/your-username/adaptive-learning-prototype.git
 cd adaptive-learning-prototype
 ```
 
 **On Windows (Command Prompt):**
+
 ```cmd
 git clone https://github.com/your-username/adaptive-learning-prototype.git
 cd adaptive-learning-prototype
 ```
 
 **On Windows (PowerShell):**
+
 ```powershell
 git clone https://github.com/your-username/adaptive-learning-prototype.git
 cd adaptive-learning-prototype
@@ -223,16 +226,19 @@ cd adaptive-learning-prototype
 #### Step 2: Install Dependencies
 
 **Using pnpm (Recommended):**
+
 ```bash
 pnpm install
 ```
 
 **Alternative - Using npm:**
+
 ```bash
 npm install
 ```
 
 **Alternative - Using yarn:**
+
 ```bash
 yarn install
 ```
@@ -240,21 +246,25 @@ yarn install
 #### Step 3: Run Development Server
 
 **Using pnpm:**
+
 ```bash
 pnpm dev
 ```
 
 **Using npm:**
+
 ```bash
 npm run dev
 ```
 
 **Using yarn:**
+
 ```bash
 yarn dev
 ```
 
 Expected output:
+
 ```
 > adaptive-learning-prototype@0.1.0 dev
 > next dev
@@ -273,11 +283,13 @@ Expected output:
 #### Build for Production
 
 **Using pnpm:**
+
 ```bash
 pnpm build
 ```
 
 **Using npm:**
+
 ```bash
 npm run build
 ```
@@ -285,11 +297,13 @@ npm run build
 #### Start Production Server
 
 **Using pnpm:**
+
 ```bash
 pnpm start
 ```
 
 **Using npm:**
+
 ```bash
 npm start
 ```
@@ -297,25 +311,27 @@ npm start
 #### Run Linter
 
 **Using pnpm:**
+
 ```bash
 pnpm lint
 ```
 
 **Using npm:**
+
 ```bash
 npm run lint
 ```
 
 ### Quick Terminal Cheat Sheet
 
-| Task | pnpm | npm | yarn |
-|------|------|-----|------|
-| Install dependencies | `pnpm install` | `npm install` | `yarn install` |
-| Run dev server | `pnpm dev` | `npm run dev` | `yarn dev` |
-| Build | `pnpm build` | `npm run build` | `yarn build` |
-| Start production | `pnpm start` | `npm start` | `yarn start` |
-| Add package | `pnpm add <pkg>` | `npm install <pkg>` | `yarn add <pkg>` |
-| Remove package | `pnpm remove <pkg>` | `npm uninstall <pkg>` | `yarn remove <pkg>` |
+| Task                 | pnpm                | npm                   | yarn                |
+| -------------------- | ------------------- | --------------------- | ------------------- |
+| Install dependencies | `pnpm install`      | `npm install`         | `yarn install`      |
+| Run dev server       | `pnpm dev`          | `npm run dev`         | `yarn dev`          |
+| Build                | `pnpm build`        | `npm run build`       | `yarn build`        |
+| Start production     | `pnpm start`        | `npm start`           | `yarn start`        |
+| Add package          | `pnpm add <pkg>`    | `npm install <pkg>`   | `yarn add <pkg>`    |
+| Remove package       | `pnpm remove <pkg>` | `npm uninstall <pkg>` | `yarn remove <pkg>` |
 
 ### Learner Experience (Prototype Demo)
 
